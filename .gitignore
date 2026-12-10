@@ -1,0 +1,13 @@
+.env
+data
+CLAUDE.md
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+results/matrices/
+*.npy
+results/cache/
+results/logs/
+handoff/
