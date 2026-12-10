@@ -1,5 +1,0 @@
-Metadata-Version: 2.4
-Name: tcsm
-Version: 0.1.0
-Summary: Trace clustering of AI agent traces with the similarity measures of Schreiber et al. (2026)
-Requires-Python: >=3.12
