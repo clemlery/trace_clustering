@@ -1,0 +1,1 @@
+{"fitness": 1.0, "precision": 0.6153846153846154, "ops_loop": 2, "ops_xor": 0, "ops_parallel": 0, "ops_sequence": 1, "ops_other": 0, "ops_total": 3, "tree": "->( 'user_request', *( 'go', tau ), *( 'examine', 'inventory' ), 'take_from' )", "time_discovery_s": 0.005604981000033149, "time_fitness_s": 0.0027844619999086717, "time_precision_s": 0.00518459700015228}

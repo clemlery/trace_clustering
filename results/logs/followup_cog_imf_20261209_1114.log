@@ -1,0 +1,5 @@
+[imf] cog_agent: 37 distinct case sets, 34 to compute (largest: [999, 999, 992, 990, 989, 951, 949, 948, 880, 773, 737, 630, 175, 121, 109])
+[imf] cog_agent: 25/34 done (1164s elapsed)
+[imf] cog_agent: 34/34 done (1498s elapsed)
+== experiment imf done in 1499.6s
+exit 0

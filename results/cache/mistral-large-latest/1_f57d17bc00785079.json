@@ -1,0 +1,1 @@
+{"fitness": 1.0, "precision": 1.0, "ops_loop": 0, "ops_xor": 0, "ops_parallel": 0, "ops_sequence": 1, "ops_other": 0, "ops_total": 1, "tree": "->( 'start', 'A08', 'A03', 'A01', 'A02', 'end' )", "time_discovery_s": 0.002354198999455548, "time_fitness_s": 0.0013705100000152015, "time_precision_s": 0.002508197000679502}

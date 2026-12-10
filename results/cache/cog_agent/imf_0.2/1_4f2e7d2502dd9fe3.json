@@ -1,0 +1,1 @@
+{"fitness": 1.0, "precision": 1.0, "ops_loop": 0, "ops_xor": 0, "ops_parallel": 0, "ops_sequence": 1, "ops_other": 0, "ops_total": 1, "tree": "->( 'user_request', 'look', 'go', 'examine', 'open', 'inventory', 'prepare_meal', 'eat', 'end_session_success' )", "time_discovery_s": 0.002520607999940694, "time_fitness_s": 0.001397668000208796, "time_precision_s": 0.002715325999815832}

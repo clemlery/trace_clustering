@@ -1,0 +1,101 @@
+# Experiment configuration for trace clustering with Schreiber et al. (2026) measures.
+# All paths are relative to the repository root.
+
+seed: 42                 # random seed (sampling, pair checks)
+results_dir: results
+matrices_dir: results/matrices   # .npy files (not committed)
+
+authors_code:
+  repo_dir: third_party/InfoSysTraceSim
+  commit: 29b46510e2ba0dfa0450440afbe4703c79feb932
+  # Which notebook implementation of the measures is wrapped:
+  #   formal_comparison : Notebooks/FormalComparison.ipynb (reproduces Table 8, no parallelism)
+  #   evaluation_po     : Notebooks/Evaluation_PO.ipynb (real-life logs, adds parallelism features)
+  variant: formal_comparison
+
+measures: [agg_c, agg_j]   # agg_c = C1 + C2 + Cg ; agg_j = J1 + J2 + Jg
+
+distances:
+  check_pairs: 2000        # random pairs compared against the authors' pairwise functions
+
+sample:
+  size: 200                # traces drawn for the timing run (--sample)
+
+clustering:
+  linkage: average         # scipy linkage method on the precomputed matrix (never ward)
+  k_values: [2, 3, 4, 5, 6, 8, 10]
+
+followup:                # follow-up experiments: python -m tcsm.followup (outputs in results/followup/)
+  linkages: [complete, single]   # compared with the main linkage (average)
+  weights:                 # components kept with weight 1 (the others get weight 0)
+    - [C1]
+    - [C2]
+    - [Cg]
+    - [C1, C2]
+    - [C1, Cg]
+    - [C2, Cg]
+    - [J1]
+    - [J2]
+    - [Jg]
+    - [J1, J2]
+    - [J1, Jg]
+    - [J2, Jg]
+  stability:               # adjusted Rand index between subsample and full clusterings
+    repeats: 50
+    fraction: 0.8
+  stability_wp:            # WP on random subsamples (discovery on every subsample cluster)
+    repeats: 20
+    fraction: 0.8
+  imf_noise_threshold: 0.2 # Inductive Miner infrequent, for the imf experiment only
+
+discovery:
+  n_jobs: 1                # worker processes for discovery and replay (COG precision needs about 2 GB per process)
+  pythonhashseed: "0"      # required by the logs' reference method (README of the logs)
+
+logs:
+  cog_agent:
+    path: data/datasets/event-logs/cog/cog_agent_qwen3.5-27B-FP8.csv
+    case_col: case_id
+    activity_col: activity
+    timestamp_col: timestamp
+    order_col: null
+    end_activities: [end_session_success, end_session_failure]   # used only to describe clusters
+    flags: {}
+    expected: {cases: 1000, events: 67587, activities: 21, variants: 999,
+               len_min: 7, len_median: 57, len_max: 243, fitness: 1.00, precision: 0.07}
+  gemini-3-flash-preview:
+    path: data/datasets/event-logs/copilot/copilot_gemini-3-flash-preview.csv
+    case_col: case_id
+    activity_col: activity
+    timestamp_col: timestamp
+    order_col: event_index
+    end_activities: [end]  # used only to describe clusters
+    flags:                 # event attributes used only to describe clusters (never to cluster)
+      tool_failure: {column: result_status, equals: failure}
+      parallel_call: {column: parallel_batch_id, notna: true}
+    expected: {cases: 170, events: 1972, activities: 16, variants: 141,
+               len_min: 6, len_median: 9, len_max: 45, fitness: 1.00, precision: 0.20}
+  gemini-3-pro-preview:
+    path: data/datasets/event-logs/copilot/copilot_gemini-3-pro-preview.csv
+    case_col: case_id
+    activity_col: activity
+    timestamp_col: timestamp
+    order_col: event_index
+    end_activities: [end]  # used only to describe clusters
+    flags:                 # event attributes used only to describe clusters (never to cluster)
+      tool_failure: {column: result_status, equals: failure}
+      parallel_call: {column: parallel_batch_id, notna: true}
+    expected: {cases: 174, events: 1685, activities: 16, variants: 89,
+               len_min: 5, len_median: 8, len_max: 43, fitness: 1.00, precision: 0.24}
+  mistral-large-latest:
+    path: data/datasets/event-logs/copilot/copilot_mistral-large-latest.csv
+    case_col: case_id
+    activity_col: activity
+    timestamp_col: timestamp
+    order_col: event_index
+    end_activities: [end]  # used only to describe clusters
+    flags:                 # event attributes used only to describe clusters (never to cluster)
+      tool_failure: {column: result_status, equals: failure}
+      parallel_call: {column: parallel_batch_id, notna: true}
+    expected: {cases: 172, events: 1371, activities: 16, variants: 81,
+               len_min: 2, len_median: 8, len_max: 14, fitness: 1.00, precision: 0.34}
