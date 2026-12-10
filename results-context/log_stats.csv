@@ -1,0 +1,5 @@
+log,cases,events,activities,variants,variants_per_case,len_min,len_median,len_max,fitness,precision,ops_loop,ops_xor,ops_parallel,ops_sequence,ops_other,ops_total
+gemini-3-flash-preview,170,1972,16,141,0.8294117647058824,6,9.0,45,1.0,0.20438250582541673,7,15,2,6,0,30
+gemini-3-pro-preview,174,1685,16,89,0.5114942528735632,5,8.0,43,0.9998384752059442,0.2402380315592404,7,14,3,5,0,29
+mistral-large-latest,172,1371,16,81,0.47093023255813954,2,8.0,14,1.0,0.3418527838943064,8,16,4,6,0,34
+cog_agent,1000,67587,21,999,0.999,7,57.0,243,1.0,0.07267226840415375,17,21,4,1,0,43
